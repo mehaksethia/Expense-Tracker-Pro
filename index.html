@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Expense Tracker Pro</h1>
+        <p>Track your money like a pro</p>
+      </div>
+      <div class="top-icon">
+        <i class="fa-solid fa-wallet"></i>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="card balance-card">
+        <h3>Total Balance</h3>
+        <h2 id="balance">₹0.00</h2>
+      </div>
+      <div class="card income-card">
+        <h3>Income</h3>
+        <h2 id="income">₹0.00</h2>
+      </div>
+      <div class="card expense-card">
+        <h3>Expense</h3>
+        <h2 id="expense">₹0.00</h2>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="left-panel">
+        <div class="card form-card">
+          <h3>Add Transaction</h3>
+          <form id="transactionForm">
+            <div class="form-group">
+              <label for="title">Title</label>
+              <input type="text" id="title" placeholder="Enter title" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount" required />
+              </div>
+
+              <div class="form-group">
+                <label for="type">Type</label>
+                <select id="type" required>
+                  <option value="">Select type</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="">Select category</option>
+                  <option value="Salary">Salary</option>
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Health">Health</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn primary-btn" id="submitBtn">
+              <i class="fa-solid fa-plus"></i> Add Transaction
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="card history-card">
+          <div class="history-header">
+            <h3>Transaction History</h3>
+          </div>
+
+          <div class="tools">
+            <input type="text" id="searchInput" placeholder="Search transaction..." />
+            <select id="filterCategory">
+              <option value="All">All Categories</option>
+              <option value="Salary">Salary</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Health">Health</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <ul id="transactionList" class="transaction-list"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
